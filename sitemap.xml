@@ -1193,6 +1193,21 @@
                hreflang="fr"
                href="https://svenfranck.eu/projets/Campagne-Motion-des-Membres.html"/>
   </url>
+  <url>
+    <loc>https://svenfranck.eu/projets/Campgne-9-Mai-Actualites-Europeennes.html</loc>
+    <xhtml:link
+               rel="alternate"
+               hreflang="de"
+               href="https://svenfranck.eu/de/projekte/Kampagne-9-Mai-European-News.html"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://svenfranck.eu/en/projects/Campaign-9th-of-May-European-News.html"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="fr"
+               href="https://svenfranck.eu/projets/Campgne-9-Mai-Actualites-Europeennes.html"/>
+  </url>
 </urlset>
 
 
