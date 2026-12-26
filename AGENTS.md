@@ -12,3 +12,14 @@ Add examples as development proceeds. Examples may be subjective; discuss why so
 ### Bad examples:
 
 - Fonts are pulled from Google Fonts and images from a 3rd party site that may not be available.
+
+## Rule: Only define global constants or variables if they are used more than once in the source code.
+
+### Good examples:
+
+- Use `RSVP.timeout(5000)` directly when the value is needed only once.
+- Define a shared global constant when the same value is referenced in multiple places.
+
+### Bad examples:
+
+- Declare `FALLBACK_CSS_TIMEOUT = 5000` at global scope for a single use.
