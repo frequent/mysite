@@ -23,3 +23,14 @@ Add examples as development proceeds. Examples may be subjective; discuss why so
 ### Bad examples:
 
 - Declare `FALLBACK_CSS_TIMEOUT = 5000` at global scope for a single use.
+
+## Rule: Keep pull requests topic specific.
+
+### Good examples:
+
+- Submit a `jsstyle.js` rendering change and an `AGENTS.md` rule change in separate pull requests.
+- Keep each pull request focused on one problem or decision so it can be reviewed and reverted independently.
+
+### Bad examples:
+
+- Modify `jsstyle.js` and add a programming rule in the same pull request.
