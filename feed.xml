@@ -6,7 +6,7 @@
 
 <channel>
   <title>jumpstartEU | Sven Franck</title>
-  <atom:link href="https://svenfranck.eu/en/feed.xml" rel="self" type="application/rss+xml" />
+  <atom:link href="https://svenfranck.eu/feed.xml" rel="self" type="application/rss+xml" />
   <link>https://svenfranck.eu/</link>
   <description>
     Sur ce site, vous pouvez en savoir plus sur moi et mes priorités politiques. Les sections 
@@ -57,7 +57,7 @@
     ]]></description>
   </item>
   <item>
-    <title>Le Conseil européen devrait s’appeler Conseil national</title>
+    <title>Les médias européens sont accros à la politique américaine comme nous le sommes aux réseaux sociaux</title>
     <link>https://svenfranck.eu/blog/Les-medias-européens-sont-accro-a-la-politique-americaine-comme-nous-le-sommes-aux-reseaux-sociaux.html</link>
     <guid isPermaLink="true">https://svenfranck.eu/blog/Les-medias-européens-sont-accro-a-la-politique-americaine-comme-nous-le-sommes-aux-reseaux-sociaux.html</guid>
     <pubDate>Wed, 25 Feb 2026 14:02:18 +0000</pubDate>
@@ -94,8 +94,8 @@
   </item>
   <item>
     <title>Unis dans la diversité implique de faire de l'open-source la norme</title>
-    <link>https://svenfranck.eu/blog/Unis-dans-la diversite-implique-de-faire-de-l-open-source-la-norme.html</link>
-    <guid isPermaLink="true">https://svenfranck.eu/blog/Unis-dans-la diversite-implique-de-faire-de-l-open-source-la-norme.html</guid>
+    <link>https://svenfranck.eu/blog/Unis-dans-la%20diversite-implique-de-faire-de-l-open-source-la-norme.html</link>
+    <guid isPermaLink="true">https://svenfranck.eu/blog/Unis-dans-la%20diversite-implique-de-faire-de-l-open-source-la-norme.html</guid>
     <pubDate>Fri, 06 Feb 2026 10:27:33 +0100</pubDate>
     <dc:creator><![CDATA[Sven Franck]]></dc:creator>
     <category><![CDATA[reform]]></category>
