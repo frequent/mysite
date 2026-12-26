@@ -1178,6 +1178,21 @@
                hreflang="fr"
                href="https://svenfranck.eu/projets/Campagne-transnationale-Leg4-Etre-Ecourte.html"/>
   </url>
+  <url>
+    <loc>https://svenfranck.eu/projets/Campagne-Motion-des-Membres.html</loc>
+    <xhtml:link
+               rel="alternate"
+               hreflang="de"
+               href="https://svenfranck.eu/de/projekte/Kampagne-Member-Motion.html"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="en"
+               href="https://svenfranck.eu/en/projects/Campaign-Member-Motion.html"/>
+    <xhtml:link
+               rel="alternate"
+               hreflang="fr"
+               href="https://svenfranck.eu/projets/Campagne-Motion-des-Membres.html"/>
+  </url>
 </urlset>
 
 
