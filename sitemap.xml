@@ -794,11 +794,11 @@
     <xhtml:link
                rel="alternate"
                hreflang="de"
-               href="https://svenfranck.eu/de/blog/2026-Europaeische-Anfuehrer-gesicht.html"/>
+               href="https://svenfranck.eu/de/blog/2026-Europaeische-Anfuehrer-gesucht.html"/>
     <xhtml:link
                rel="alternate"
                hreflang="en"
-               href="https://svenfranck.eu/en/blog/2026-leadership-europeen-recherche.html"/>
+               href="https://svenfranck.eu/en/blog/2026-European-leadership-wanted.html"/>
     <xhtml:link
                rel="alternate"
                hreflang="fr"
@@ -845,7 +845,7 @@
     <xhtml:link
                rel="alternate"
                hreflang="de"
-               href="https://svenfranck.eu/de/blog/Wenn-Deutschland-Eurobonds-zustimmt-kann-Danemark-eine-Europaeische-Armee-ermoeglichen.html"/>
+               href="https://svenfranck.eu/de/blog/Wenn-Deutschland-Eurobonds-zustimmt-kann-Daenemark-eine-Europaeische-Armee-ermoeglichen.html"/>
     <xhtml:link
                rel="alternate"
                hreflang="en"
@@ -873,7 +873,7 @@
                href="https://svenfranck.eu/blog/Le-couple-franco-allemand-peut-il-toujours-piloter-le-projet-europeen.html"/>
   </url>
   <url>
-    <loc>https://svenfranck.eu/blog/Unis-dans-la diversite-implique-de-faire-de-l-open-source-la-norme.html</loc>
+    <loc>https://svenfranck.eu/blog/Unis-dans-la%20diversite-implique-de-faire-de-l-open-source-la-norme.html</loc>
     <lastmod>2026-02-06T10:27:33+00:00</lastmod>
     <priority>0.64</priority>
     <xhtml:link
@@ -887,7 +887,7 @@
     <xhtml:link
                rel="alternate"
                hreflang="fr"
-               href="https://svenfranck.eu/blog/Unis-dans-la diversite-implique-de-faire-de-l-open-source-la-norme.html"/>
+               href="https://svenfranck.eu/blog/Unis-dans-la%20diversite-implique-de-faire-de-l-open-source-la-norme.html"/>
   </url>
   <url>
     <loc>https://svenfranck.eu/blog/Le-Conseil-europeen-devrait-s-appeler-Conseil-national.html</loc>
@@ -1077,7 +1077,7 @@
                href="https://svenfranck.eu/projets/Programme-Prototype-de-l-UE.html"/>
   </url>
   <url>
-    <loc>https://svenfranck.eu/projecs/Programme-Culture-Europeenne.html</loc>
+    <loc>https://svenfranck.eu/projets/Programme-Culture-Europeenne.html</loc>
     <lastmod>2026-05-14T12:04:15+00:00</lastmod>
     <priority>0.81</priority>
     <xhtml:link
@@ -1091,10 +1091,10 @@
     <xhtml:link
                rel="alternate"
                hreflang="fr"
-               href="https://svenfranck.eu/projecs/Programme-Culture-Europeenne.html"/>
+               href="https://svenfranck.eu/projets/Programme-Culture-Europeenne.html"/>
   </url>
    <url>
-    <loc>Programme-Initiatives-Citoyennes-Europeennes.html</loc>
+    <loc>https://svenfranck.eu/projets/Programme-Initiatives-Citoyennes-Europeennes.html</loc>
     <lastmod>2026-05-26T17:22:28+00:00</lastmod>
     <priority>0.81</priority>
     <xhtml:link
@@ -1108,7 +1108,7 @@
     <xhtml:link
                rel="alternate"
                hreflang="fr"
-               href="https://svenfranck.eu/projecs/Programme-Initiatives-Citoyennes-Europeennes.html"/>
+               href="https://svenfranck.eu/projets/Programme-Initiatives-Citoyennes-Europeennes.html"/>
   </url>
   <url>
     <loc>https://svenfranck.eu/projets/Campagne-transnationale-Leg1-Echauffement.html</loc>
