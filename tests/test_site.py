@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = 'https://svenfranck.eu/'
 HTML_FILE_LIST = sorted(
     path for path in ROOT.rglob('*.html')
-    if '.git' not in path.parts
+    if not any(part in ('.git', 'pages', 'templates', 'dist') for part in path.parts)
 )
 PUBLIC_PAGE_LIST = sorted(
     path for path in HTML_FILE_LIST
