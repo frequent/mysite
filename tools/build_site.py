@@ -20,7 +20,6 @@ def render_page(relative_path):
     page_substitution_dict = {
         'header': header,
         'footer': footer,
-        'trailing_space': '  ',
     }
     return template.substitute(page_substitution_dict)
 
