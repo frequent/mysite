@@ -20,7 +20,9 @@ def render_partial(partial_path, substitution_dict):
 
 def render_page(relative_path):
     page_path = ROOT / 'pages' / relative_path
-    template_root = ROOT / 'templates' / relative_path.parts[0]
+    template_root = ROOT / 'templates'
+    if relative_path.parts[0] in ('en', 'de'):
+        template_root = template_root / relative_path.parts[0]
     asset_prefix = '../' * (len(relative_path.parts) - 1)
     substitution_dict = {'asset_prefix': asset_prefix}
     header = render_partial(template_root / 'header.html', substitution_dict)
