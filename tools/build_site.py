@@ -1,7 +1,16 @@
+import shutil
 from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def get_page_list():
+    page_root = ROOT / 'pages'
+    return sorted(
+        path.relative_to(page_root)
+        for path in page_root.rglob('*.html')
+    )
 
 
 def render_partial(partial_path, substitution_dict):
@@ -25,12 +34,10 @@ def render_page(relative_path):
 
 
 def main():
-    page_list = [
-        Path('en/contact.html'),
-        Path('en/topics.html'),
-    ]
     output_root = ROOT / 'dist'
-    for relative_path in page_list:
+    if output_root.exists():
+        shutil.rmtree(output_root)
+    for relative_path in get_page_list():
         output_path = output_root / relative_path
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(render_page(relative_path), encoding='utf-8')
