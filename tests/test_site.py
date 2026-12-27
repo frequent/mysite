@@ -1,4 +1,5 @@
 import re
+import runpy
 import unittest
 from functools import lru_cache
 from html.parser import HTMLParser
@@ -7,14 +8,13 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = ROOT / 'dist'
+runpy.run_path(str(ROOT / 'tools' / 'build_site.py'))['main']()
 BASE_URL = 'https://svenfranck.eu/'
-HTML_FILE_LIST = sorted(
-    path for path in ROOT.rglob('*.html')
-    if not any(part in ('.git', 'pages', 'templates', 'dist') for part in path.parts)
-)
+HTML_FILE_LIST = sorted(SITE_ROOT.rglob('*.html'))
 PUBLIC_PAGE_LIST = sorted(
     path for path in HTML_FILE_LIST
-    if 'temp' not in path.parts and path.name != 'gadget_sven_style.html'
+    if path.name != 'gadget_sven_style.html'
 )
 FEED_LIST = ['feed.xml', 'en/feed.xml', 'de/feed.xml']
 CUSTOM_META_URL = re.compile(
@@ -24,7 +24,7 @@ CUSTOM_META_URL = re.compile(
 
 
 def expected_url(path):
-    rel = path.relative_to(ROOT).as_posix()
+    rel = path.relative_to(SITE_ROOT).as_posix()
     if rel == 'index.html':
         return BASE_URL
     if rel.endswith('/index.html'):
@@ -40,14 +40,14 @@ def local_target(url):
     parts = urlsplit(url)
     if parts.netloc != 'svenfranck.eu':
         return None
-    target = ROOT / unquote(parts.path).lstrip('/')
+    target = SITE_ROOT / unquote(parts.path).lstrip('/')
     if parts.path.endswith('/') or target.is_dir():
         target = target / 'index.html'
     return target
 
 
 def resolve_reference(page, reference):
-    page_url = urljoin(BASE_URL, page.relative_to(ROOT).as_posix())
+    page_url = urljoin(BASE_URL, page.relative_to(SITE_ROOT).as_posix())
     return urljoin(page_url, reference.strip())
 
 
@@ -162,7 +162,7 @@ def get_self_lang_list(page):
 
 @lru_cache(maxsize=1)
 def get_sitemap_reference_list():
-    root = ET.parse(ROOT / 'sitemap.xml').getroot()
+    root = ET.parse(SITE_ROOT / 'sitemap.xml').getroot()
     reference_list = []
     for element in root.iter():
         tag = element.tag.rsplit('}', 1)[-1]
@@ -174,13 +174,13 @@ def get_sitemap_reference_list():
 
 
 def feed_channel(rel):
-    return ET.parse(ROOT / rel).getroot().find('channel')
+    return ET.parse(SITE_ROOT / rel).getroot().find('channel')
 
 
 class LinkTests(unittest.TestCase):
     def test_internal_links_resolve(self):
         for page in HTML_FILE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             for kind, reference in get_reference_list(page):
                 if kind != 'link':
                     continue
@@ -192,7 +192,7 @@ class LinkTests(unittest.TestCase):
 
     def test_local_resources_resolve(self):
         for page in HTML_FILE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             for kind, reference in get_reference_list(page):
                 if kind != 'resource':
                     continue
@@ -212,7 +212,7 @@ class SitemapFeedTests(unittest.TestCase):
     def test_sitemap_covers_public_pages(self):
         covered_url_set = {unquote(url) for url in get_sitemap_reference_list()}
         for page in PUBLIC_PAGE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             with self.subTest(page=rel):
                 self.assertIn(unquote(expected_url(page)), covered_url_set)
 
@@ -226,7 +226,7 @@ class SitemapFeedTests(unittest.TestCase):
                     if element.tag.rsplit('}', 1)[-1] == 'link'
                     and element.get('rel') == 'self'
                 ]
-                self.assertEqual(self_link_list, [expected_url(ROOT / rel)])
+                self.assertEqual(self_link_list, [expected_url(SITE_ROOT / rel)])
 
     def test_feed_item_links_match_guids_and_have_no_whitespace(self):
         for rel in FEED_LIST:
@@ -242,7 +242,7 @@ class SitemapFeedTests(unittest.TestCase):
 
     def test_feed_item_targets_resolve(self):
         for rel in FEED_LIST:
-            feed_url = expected_url(ROOT / rel)
+            feed_url = expected_url(SITE_ROOT / rel)
             for index, item in enumerate(feed_channel(rel).findall('item'), 1):
                 link = item.findtext('link')
                 if not link:
@@ -257,7 +257,7 @@ class SitemapFeedTests(unittest.TestCase):
 class MetadataTests(unittest.TestCase):
     def test_canonical_and_social_urls_are_self_referential(self):
         for page in PUBLIC_PAGE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             expected = expected_url(page)
             parser = metadata(page)
             with self.subTest(page=rel):
@@ -268,14 +268,14 @@ class MetadataTests(unittest.TestCase):
 
     def test_hreflang_targets_resolve(self):
         for page in PUBLIC_PAGE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             for lang, url in metadata(page).alternate_list:
                 with self.subTest(page=rel, lang=lang, url=url):
                     self.assertIn(unquote(url), PUBLIC_PAGE_BY_URL_DICT)
 
     def test_hreflang_self_reference_present(self):
         for page in PUBLIC_PAGE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             with self.subTest(page=rel):
                 self.assertTrue(
                     get_self_lang_list(page),
@@ -284,7 +284,7 @@ class MetadataTests(unittest.TestCase):
 
     def test_hreflang_target_language_matches_cluster(self):
         for page in PUBLIC_PAGE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             for lang, url in metadata(page).alternate_list:
                 target = PUBLIC_PAGE_BY_URL_DICT.get(unquote(url))
                 with self.subTest(page=rel, lang=lang, url=url):
@@ -293,7 +293,7 @@ class MetadataTests(unittest.TestCase):
 
     def test_hreflang_clusters_are_reciprocal(self):
         for source in PUBLIC_PAGE_LIST:
-            source_rel = source.relative_to(ROOT).as_posix()
+            source_rel = source.relative_to(SITE_ROOT).as_posix()
             source_lang_list = get_self_lang_list(source)
             if not source_lang_list:
                 continue
@@ -302,7 +302,7 @@ class MetadataTests(unittest.TestCase):
                 target = PUBLIC_PAGE_BY_URL_DICT.get(unquote(url))
                 if target is None:
                     continue
-                target_rel = target.relative_to(ROOT).as_posix()
+                target_rel = target.relative_to(SITE_ROOT).as_posix()
                 for source_lang in source_lang_list:
                     back_url_set = {
                         unquote(back_url)
@@ -314,7 +314,7 @@ class MetadataTests(unittest.TestCase):
 
     def test_html_lang_matches_self_hreflang(self):
         for page in PUBLIC_PAGE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             with self.subTest(page=rel):
                 self.assertEqual(
                     get_self_lang_list(page),
@@ -324,7 +324,7 @@ class MetadataTests(unittest.TestCase):
 
     def test_custom_meta_url_is_absent(self):
         for page in HTML_FILE_LIST:
-            rel = page.relative_to(ROOT).as_posix()
+            rel = page.relative_to(SITE_ROOT).as_posix()
             with self.subTest(page=rel):
                 self.assertIsNone(CUSTOM_META_URL.search(page.read_text(encoding='utf-8')))
 

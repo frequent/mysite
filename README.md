@@ -4,16 +4,19 @@ Static personal website published at [svenfranck.eu](https://svenfranck.eu/). `m
 
 ## Project layout
 
-- Public site files include the HTML pages, `lib/`, `img/`, `font/`, `mov/`, `doc/`, the feeds, and `sitemap.xml`.
-- Development-only files include `tests/`, `temp/`, `AGENTS.md`, `README.md`, and `.github/`.
+- `pages/` contains the editable HTML page sources, and `templates/` contains the shared headers and footers.
+- `static/` contains runtime assets, feeds, and other support files. Their paths relative to `static/` are their public URL paths.
+- `tools/build_site.py` renders the pages and copies the static files into `dist/`, creating the complete deployable site.
+- Development-only files include `tests/`, `AGENTS.md`, `README.md`, and `.github/`.
 - Programming and publishing conventions are documented in [AGENTS.md](AGENTS.md).
 
 ## Local preview
 
-Python 3 is required for the local preview and tests; no third-party Python packages are needed. The site itself has no build step.
+Python 3 is required for the build, local preview, and tests; no third-party Python packages are needed.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 tools/build_site.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Some absolute URLs still point to the production site.
@@ -24,7 +27,7 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Some absolute URLs still 
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-The standard-library suite checks internal links, local resources, canonical and social URLs, hreflang clusters, HTML languages, feeds, and sitemap references.
+The standard-library suite builds a fresh `dist/` and checks the generated pages and static files, internal links, local resources, canonical and social URLs, hreflang clusters, HTML languages, feeds, and sitemap references.
 
 ## Pull requests
 
@@ -36,10 +39,9 @@ The standard-library suite checks internal links, local resources, canonical and
 
 Deployment is manual and requires explicit approval. No automatic deployment is configured.
 
-1. Run the tests on `main`.
-2. On `gh-pages`, cherry-pick only commits that change public runtime files. Do not merge or reset `main` into `gh-pages`.
-3. Do not cherry-pick tests, documentation, programming rules, CI files, or temporary drafts.
-4. Preserve `CNAME` and review the resulting diff for unintended public files.
-5. Push `gh-pages`, then verify the Pages build and the live files.
+1. Run the tests on `main` and review the fresh `dist/` output.
+2. Publish only the contents of `dist/` to `gh-pages`. Do not publish the source directories or merge or reset `main` into `gh-pages`.
+3. Preserve `CNAME` and review the resulting diff for unintended public files or deletions.
+4. Push `gh-pages`, then verify the Pages build and the live files.
 
 Never commit secrets or local credentials to either branch.
