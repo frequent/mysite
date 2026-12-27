@@ -64,3 +64,17 @@ Add examples as development proceeds. Examples may be subjective; discuss why so
 - Cherry-pick test-suite, programming-rule, or CI commits to `gh-pages`.
 - Publish the repository root without reviewing whether every file is intended to be public.
 - Commit secrets or local credentials to either branch.
+
+## Rule: Keep the site, tests, and local development workflow independent of the hosting provider.
+
+### Good examples:
+
+- Preview and test the site with standard local commands that do not require GitHub or another hosting provider.
+- Serve runtime assets from the site's own files and avoid provider-specific APIs in site code.
+- Keep CI and deployment configurations small, documented, and adaptable to another provider.
+
+### Bad examples:
+
+- Require GitHub Actions, GitHub Pages, `gh`, or provider-specific APIs to preview, test, build, or run the site.
+- Assume CI syntax, action references, runners, or deployment settings will work unchanged on another provider without verifying them.
+- Use provider-specific includes, environment variables, or runtime requests that prevent the static site from working elsewhere.
