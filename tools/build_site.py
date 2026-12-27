@@ -25,7 +25,10 @@ def render_page(relative_path):
 
 
 def main():
-    page_list = [Path('en/contact.html')]
+    page_list = [
+        Path('en/contact.html'),
+        Path('en/topics.html'),
+    ]
     output_root = ROOT / 'dist'
     for relative_path in page_list:
         output_path = output_root / relative_path
