@@ -316,7 +316,11 @@ class MetadataTests(unittest.TestCase):
         for page in PUBLIC_PAGE_LIST:
             rel = page.relative_to(ROOT).as_posix()
             with self.subTest(page=rel):
-                self.assertIn(metadata(page).html_lang, get_self_lang_list(page))
+                self.assertEqual(
+                    get_self_lang_list(page),
+                    [metadata(page).html_lang],
+                    f'{rel} must have exactly one self-hreflang matching its HTML language',
+                )
 
     def test_custom_meta_url_is_absent(self):
         for page in HTML_FILE_LIST:
