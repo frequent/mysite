@@ -50,3 +50,17 @@ Add examples as development proceeds. Examples may be subjective; discuss why so
 - Use `foo = {}` and `attrs = {}` for dictionaries.
 - Use `covered = set()` and `HTML_FILES` for sets or constant lists.
 - Use `references()` for a collection-returning helper.
+
+## Rule: Publish only runtime static-site files to gh-pages; keep development-only files on main.
+
+### Good examples:
+
+- Keep `tests/`, `AGENTS.md`, `.github/`, development scripts, and temporary drafts on `main`.
+- Keep development documentation such as `README.md` off `gh-pages` unless it is intentional site content.
+- Deploy only public static assets and preserve `CNAME`.
+
+### Bad examples:
+
+- Cherry-pick test-suite, programming-rule, or CI commits to `gh-pages`.
+- Publish the repository root without reviewing whether every file is intended to be public.
+- Commit secrets or local credentials to either branch.
