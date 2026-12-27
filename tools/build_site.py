@@ -39,6 +39,7 @@ def main():
     output_root = ROOT / 'dist'
     if output_root.exists():
         shutil.rmtree(output_root)
+    shutil.copytree(ROOT / 'static', output_root)
     for relative_path in get_page_list():
         output_path = output_root / relative_path
         output_path.parent.mkdir(parents=True, exist_ok=True)
