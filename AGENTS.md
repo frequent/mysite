@@ -34,3 +34,19 @@ Add examples as development proceeds. Examples may be subjective; discuss why so
 ### Bad examples:
 
 - Modify `jsstyle.js` and add a programming rule in the same pull request.
+
+## Rule: Do not use plural names for collections or collection-returning helpers; add a type suffix.
+
+### Good examples:
+
+- Use `self.reference_list = []` and `result_list = []` for lists.
+- Use `foo_dict = {}` and `attr_dict = {}` for dictionaries.
+- Use `covered_url_set = set()` for sets and `HTML_FILE_LIST` for constant lists.
+- Use `get_reference_list()` for a collection-returning helper.
+
+### Bad examples:
+
+- Use `self.references = []` and `result = []` for lists.
+- Use `foo = {}` and `attrs = {}` for dictionaries.
+- Use `covered = set()` and `HTML_FILES` for sets or constant lists.
+- Use `references()` for a collection-returning helper.
