@@ -78,3 +78,15 @@ Add examples as development proceeds. Examples may be subjective; discuss why so
 - Require GitHub Actions, GitHub Pages, `gh`, or provider-specific APIs to preview, test, build, or run the site.
 - Assume CI syntax, action references, runners, or deployment settings will work unchanged on another provider without verifying them.
 - Use provider-specific includes, environment variables, or runtime requests that prevent the static site from working elsewhere.
+
+## Rule: Avoid having and having to maintain duplicate code.
+
+### Good examples:
+
+- Keep one editable source for each page in `pages/` and generate its public HTML at build time.
+- Define shared header and footer markup once in `templates/`.
+
+### Bad examples:
+
+- Independently maintain the same page in `pages/de/` and `de/`.
+- Copy the same header or footer into every HTML file and update each copy separately.
