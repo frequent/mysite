@@ -13,21 +13,18 @@ LANGUAGE_DICT = {
     'fr': {
         'blog_path': 'blog.html',
         'front_path': 'index.html',
-        'project_path': 'projets/jumpstartEU.html',
         'post_root': 'blog',
         'page_url': 'https://svenfranck.eu/blog.html',
     },
     'en': {
         'blog_path': 'en/blog.html',
         'front_path': 'en/index.html',
-        'project_path': 'en/projects/jumpstartEU.html',
         'post_root': 'en/blog',
         'page_url': 'https://svenfranck.eu/en/blog.html',
     },
     'de': {
         'blog_path': 'de/blog.html',
         'front_path': 'de/index.html',
-        'project_path': 'de/projekte/jumpstartEU.html',
         'post_root': 'de/blog',
         'page_url': 'https://svenfranck.eu/de/blog.html',
     },
@@ -132,7 +129,7 @@ class BlogTests(unittest.TestCase):
                 self.assertEqual(set(card_url_list), set(expected_url_list))
                 self.assertEqual(len(card_url_list), len(expected_url_list))
 
-    def test_front_and_project_pages_match_latest_blog_index_cards(self):
+    def test_front_pages_match_latest_blog_index_cards(self):
         for language, config_dict in LANGUAGE_DICT.items():
             with self.subTest(language=language):
                 blog_card_list = get_card_list(
@@ -144,18 +141,9 @@ class BlogTests(unittest.TestCase):
                     SITE_ROOT / config_dict['front_path'],
                     config_dict['page_url'],
                 )
-                project_card_list = get_card_list(
-                    SITE_ROOT / config_dict['project_path'],
-                    config_dict['page_url'],
-                )
                 self.assertEqual(len(front_card_list), 2)
-                self.assertEqual(len(project_card_list), 2)
                 self.assertEqual(
                     [card_dict['url'] for card_dict in front_card_list],
-                    expected_url_list,
-                )
-                self.assertEqual(
-                    [card_dict['url'] for card_dict in project_card_list],
                     expected_url_list,
                 )
 
