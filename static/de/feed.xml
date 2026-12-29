@@ -13,11 +13,27 @@
     und jumpstartEU – eine Initiative, um das europäische Projekt neu zu starten.
   </description>
   <language>de</language>
-  <lastBuildDate>Tue, 28 Apr 2026 16:01:15 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 21:12:40 +0000</lastBuildDate>
   <sy:updatePeriod>weekly</sy:updatePeriod>
   <sy:updateFrequency>1</sy:updateFrequency>
   <generator>Handcrafted</generator>
 
+  <item>
+    <title>Kuba: Was ist aus der Diplomatie geworden?</title>
+    <link>https://svenfranck.eu/de/blog/Kuba-Was-ist-aus-der-Diplomatie-geworden.html</link>
+    <guid isPermaLink="true">https://svenfranck.eu/de/blog/Kuba-Was-ist-aus-der-Diplomatie-geworden.html</guid>
+    <pubDate>Mon, 28 Dec 2026 21:12:40 +0000</pubDate>
+    <dc:creator><![CDATA[Sven Franck]]></dc:creator>
+    <category><![CDATA[foreign-policy]]></category>
+    <category><![CDATA[defense]]></category>
+    <description><![CDATA[
+      <p>
+        Während der Kubakrise entschied sich Präsident Kennedy für Diplomatie. Heute
+        schweigt die EU bei Verstößen gegen das Völkerrecht meist. Europa braucht
+        dringend echte politische Führung.
+      </p>
+    ]]></description>
+  </item>
   <item>
     <title>Europa: Leadership. Legitimität. Einfluss. Eine transnationale Kampagne.</title>
     <link>https://svenfranck.eu/de/projekte/kampagne.html</link>
@@ -339,21 +355,6 @@
         Über den Gipfel im Weißen Haus ist alles gesagt, aber wenn eines nach 
         NATO-Gipfel, US-EU-Handelsabkommen und dem vergangenen Wochenende klar 
         ist, dann dass die EU ernsthaft Reformen angehen muss.
-      </p>
-    ]]></description>
-  </item>
-  <item>
-    <title>Ein Fork der EU</title>
-    <link>https://svenfranck.eu/de/blog/Ein-Fork-der-EU.html</link>
-    <guid isPermaLink="true">https://svenfranck.eu/de/blog/Ein-Fork-der-EU.html</guid>
-    <pubDate>Tue, 12 Aug 2025 22:08:26 +0200</pubDate>
-    <dc:creator><![CDATA[Sven Franck]]></dc:creator>
-    <category><![CDATA[democracy]]></category>
-    <description><![CDATA[
-      <p>
-        Egal wie eine zukünftige Europäische Union aussehen soll, jede Änderung 
-        der Verträge erfordert Einstimmigkeit. Warum nicht wie in Software einen 
-        Fork der EU für Verhandlungsspielraum nutzen?
       </p>
     ]]></description>
   </item>
